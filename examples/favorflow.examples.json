@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Friend helped with resume",
+    "input": {
+      "person": "Leo",
+      "relationship": "friend",
+      "event": "昨天 Leo 帮我改了简历，还陪我聊了一个多小时。",
+      "last_contact_days": 1,
+      "tone": "自然、轻松、不功利"
+    }
+  },
+  {
+    "name": "Former colleague shared an opportunity",
+    "input": {
+      "person": "Mia",
+      "relationship": "former colleague",
+      "event": "Mia 上个月帮我介绍了一个工作机会，还提醒我怎么准备面试。",
+      "last_contact_days": 18,
+      "tone": "克制、职业、真诚"
+    }
+  },
+  {
+    "name": "Friend gave emotional support",
+    "input": {
+      "person": "阿杰",
+      "relationship": "friend",
+      "event": "阿杰在我低谷的时候陪我聊了很久，安慰了我。",
+      "last_contact_days": 4,
+      "tone": "温暖但不要太沉重"
+    }
+  }
+]

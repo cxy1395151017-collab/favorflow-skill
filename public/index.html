@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FavorFlow Skill 演示</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro">
+        <p class="eyebrow">AI Agent Skill</p>
+        <h1>FavorFlow</h1>
+        <p class="lede">
+          识别人情帮助，判断合适回应时机，并生成自然、不功利的关系回流动作。
+        </p>
+      </section>
+
+      <section class="workspace">
+        <form id="favor-form" class="panel">
+          <div class="panel-heading">
+            <p class="eyebrow">输入</p>
+            <h2>记录一段人情</h2>
+          </div>
+
+          <label>
+            对方是谁
+            <input name="person" value="Leo" />
+          </label>
+
+          <label>
+            关系类型
+            <select name="relationship">
+              <option value="friend">朋友</option>
+              <option value="colleague">同事</option>
+              <option value="former colleague">前同事</option>
+              <option value="partner">合作方</option>
+              <option value="family">家人</option>
+            </select>
+          </label>
+
+          <label>
+            人情事件
+            <textarea name="event" rows="4">昨天 Leo 帮我改了简历，还陪我聊了一个多小时。</textarea>
+          </label>
+
+          <label>
+            距离上次联系的天数
+            <input name="last_contact_days" type="number" min="0" value="1" />
+          </label>
+
+          <label>
+            期望语气
+            <input name="tone" value="自然、轻松、不功利" />
+          </label>
+
+          <button class="primary-button" type="submit">运行 Skill</button>
+        </form>
+
+        <section class="panel output-panel" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <p class="eyebrow">可直接发送的关系动作</p>
+              <h2 id="action-title">等待输入</h2>
+            </div>
+          </div>
+
+          <div class="insight-grid" aria-label="判断结果">
+            <div class="insight-item">
+              <span>人情类型</span>
+              <strong id="favor-type">-</strong>
+            </div>
+            <div class="insight-item">
+              <span>重要程度</span>
+              <strong id="favor-weight">-</strong>
+            </div>
+            <div class="insight-item">
+              <span>回应时机</span>
+              <strong id="timing">-</strong>
+            </div>
+            <div class="insight-item">
+              <span>关系风险</span>
+              <strong id="risk">-</strong>
+            </div>
+          </div>
+
+          <div class="message-block">
+            <p class="eyebrow">生成话术</p>
+            <p id="message" class="message">输入一段人情事件，生成一次自然的关系回流动作。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

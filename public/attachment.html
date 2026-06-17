@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FavorFlow - 用户附件 | 黑客松参赛项目</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --green-900: #0b1f18;
+        --green-800: #142b22;
+        --green-700: #1a3a2e;
+        --green-600: #1f4d3b;
+        --green-500: #256347;
+        --green-400: #2c7a54;
+        --green-300: #359263;
+        --green-200: #3eaa72;
+        --green-100: #4ac281;
+        --green-50: #c6f0d6;
+        --gold: #d7a72f;
+        --gold-light: #fff7dd;
+        --gray-50: #f7f9f8;
+        --gray-100: #eef3ef;
+        --gray-200: #d8e1db;
+        --gray-400: #88998f;
+        --gray-600: #4a5c52;
+        --gray-800: #1c241f;
+        --white: #ffffff;
+        --shadow-sm: 0 1px 3px rgba(16, 26, 22, 0.06);
+        --shadow-md: 0 4px 16px rgba(16, 26, 22, 0.08);
+        --shadow-lg: 0 12px 40px rgba(16, 26, 22, 0.10);
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 16px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--gray-800);
+        background: linear-gradient(160deg, #eef3ef 0%, #e3efe8 40%, #f0f5f2 100%);
+        min-height: 100vh;
+        line-height: 1.7;
+      }
+
+      /* ---- Hero ---- */
+      .hero {
+        position: relative;
+        padding: 64px 24px 56px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(74, 194, 129, 0.12) 0%, transparent 70%),
+                    radial-gradient(ellipse 60% 50% at 20% 70%, rgba(215, 167, 47, 0.08) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-inner {
+        position: relative;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 16px;
+        border-radius: 99px;
+        background: rgba(53, 146, 99, 0.10);
+        color: var(--green-400);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 6vw, 4.4rem);
+        font-weight: 800;
+        color: var(--green-900);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+      .hero h1 span {
+        background: linear-gradient(135deg, var(--green-300) 0%, var(--green-500) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-sub {
+        font-size: 1.22rem;
+        color: var(--gray-600);
+        max-width: 560px;
+        margin: 0 auto 32px;
+        line-height: 1.7;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 28px;
+        border-radius: var(--radius-sm);
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: all 0.18s ease;
+      }
+      .btn-primary {
+        background: var(--green-500);
+        color: var(--white);
+        box-shadow: 0 4px 14px rgba(37, 99, 71, 0.28);
+      }
+      .btn-primary:hover {
+        background: var(--green-600);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(37, 99, 71, 0.35);
+      }
+      .btn-outline {
+        background: var(--white);
+        color: var(--green-600);
+        border: 1.5px solid var(--green-200);
+      }
+      .btn-outline:hover {
+        border-color: var(--green-400);
+        background: rgba(53, 146, 99, 0.04);
+      }
+
+      /* ---- Container ---- */
+      .container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+      }
+
+      /* ---- Section ---- */
+      .section {
+        margin-bottom: 48px;
+      }
+      .section-title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--green-800);
+        margin-bottom: 6px;
+        letter-spacing: -0.02em;
+      }
+      .section-desc {
+        color: var(--gray-600);
+        font-size: 0.98rem;
+        margin-bottom: 24px;
+      }
+
+      /* ---- Cards ---- */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
+      .card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-bottom: 14px;
+      }
+      .card-icon.green { background: rgba(53, 146, 99, 0.10); }
+      .card-icon.gold { background: rgba(215, 167, 47, 0.12); }
+      .card-icon.blue { background: rgba(59, 130, 246, 0.10); }
+      .card-icon.purple { background: rgba(139, 92, 246, 0.10); }
+      .card h3 {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--green-800);
+        margin-bottom: 6px;
+      }
+      .card p {
+        color: var(--gray-600);
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      /* ---- API Table ---- */
+      .api-table-wrap {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+      .api-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      .api-table th {
+        background: var(--gray-50);
+        text-align: left;
+        padding: 13px 18px;
+        font-weight: 700;
+        color: var(--green-700);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .api-table td {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--gray-200);
+        color: var(--gray-800);
+      }
+      .api-table tr:last-child td { border-bottom: none; }
+      .api-table .method {
+        font-weight: 800;
+        font-size: 0.78rem;
+        padding: 3px 10px;
+        border-radius: 4px;
+      }
+      .method.get { background: #dbeafe; color: #1d4ed8; }
+      .method.post { background: #d1fae5; color: #047857; }
+      .api-table code {
+        background: var(--gray-100);
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: var(--green-700);
+      }
+
+      /* ---- Code Block ---- */
+      .code-block {
+        background: var(--green-900);
+        border-radius: var(--radius-md);
+        padding: 22px 26px;
+        overflow-x: auto;
+        box-shadow: var(--shadow-lg);
+        margin-top: 16px;
+      }
+      .code-block pre {
+        margin: 0;
+        font-family: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+        font-size: 0.84rem;
+        line-height: 1.75;
+        color: #d4e8dc;
+      }
+      .code-block .key { color: #93d8b4; }
+      .code-block .str { color: #f0d78c; }
+      .code-block .num { color: #c4b5fd; }
+      .code-block .comment { color: #5a7a66; }
+      .code-block .url { color: #7cc9ff; }
+
+      /* ---- Demo Scenarios ---- */
+      .scenario {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 16px;
+      }
+      .scenario-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .scenario-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 99px;
+        background: var(--green-100);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+      }
+      .scenario h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--green-800);
+      }
+      .scenario-io {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .scenario-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--gray-400);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+      }
+      .scenario-text {
+        background: var(--gray-50);
+        border-radius: var(--radius-sm);
+        padding: 14px 18px;
+        font-size: 0.92rem;
+        color: var(--gray-800);
+        line-height: 1.7;
+        border-left: 4px solid var(--green-200);
+      }
+      .scenario-text.output {
+        border-left-color: var(--gold);
+        background: var(--gold-light);
+      }
+
+      /* ---- Footer ---- */
+      .footer {
+        text-align: center;
+        padding: 40px 24px;
+        border-top: 1px solid var(--gray-200);
+        margin-top: 40px;
+      }
+      .footer p {
+        color: var(--gray-400);
+        font-size: 0.88rem;
+      }
+      .footer a {
+        color: var(--green-500);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* ---- Responsive ---- */
+      @media (max-width: 720px) {
+        .hero { padding: 40px 20px 36px; }
+        .hero h1 { font-size: 2.2rem; }
+        .hero-sub { font-size: 1.05rem; }
+        .scenario-io { grid-template-columns: 1fr; }
+        .card-grid { grid-template-columns: 1fr; }
+        .container { padding: 0 16px 48px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ====== Hero ====== -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badge">黑客松参赛项目 · AI Agent Skill</div>
+        <h1><span>FavorFlow</span></h1>
+        <p class="hero-sub">
+          面向 AI Agent 的人情回流 Skill — 识别有意义的人情帮助，判断合适回应时机，并生成自然、不功利的关系回流动作。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/" target="_blank">
+            🚀 在线演示
+          </a>
+          <a class="btn btn-outline" href="#api">
+            📡 API 文档
+          </a>
+          <a class="btn btn-outline" href="#scenarios">
+            💡 演示场景
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ====== 项目简介 ====== -->
+      <section class="section" id="about">
+        <h2 class="section-title">📋 项目简介</h2>
+        <p class="section-desc">
+          AI 让内容生成变得非常便宜，但真正稀缺的是社交判断力。FavorFlow 关注一个很细但很真实的社交问题：人们常常记得别人帮过自己，却会因为不知道什么时候回应、怎么回应才不尴尬，而把这件事一直拖下去。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon green">🧠</div>
+            <h3>快思考 / 慢思考设计</h3>
+            <p>
+              用户用自然语言快速记录人情事件（快思考输入），Skill 在后台完成关系推理（慢思考处理），最终输出可直接发送的话术（快思考输出）。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon gold">🔄</div>
+            <h3>可复用子能力</h3>
+            <p>
+              Favor Capture（人情识别）、Timing Judge（时机判断）、Reciprocity Planner（回流规划）、Message Generator（话术生成），四个模块可独立调用。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon blue">🔌</div>
+            <h3>Agent 级接口</h3>
+            <p>
+              标准 JSON 输入输出，可被个人助理、求职 Agent、社群 Agent、人脉维护 Agent 直接调用，不绑定单一 UI 或场景。
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon purple">🔒</div>
+            <h3>隐私安全</h3>
+            <p>
+              无需持久化存储，无需钱包地址、通讯录或聊天记录。避免债务化表达、关系评分和操纵性话术。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 演示场景 ====== -->
+      <section class="section" id="scenarios">
+        <h2 class="section-title">💡 演示场景</h2>
+        <p class="section-desc">三个真实社交场景，展示 FavorFlow 的判断与生成能力。</p>
+
+        <div class="scenario">
+          <div class="scenario-header">
+            <div class="scenario-num">1</div>
+            <h3>场景一：朋友帮忙改简历</h3>
+          </div>
+          <div class="scenario-io">
+            <div>
+              <p class="scenario-label">📥 输入</p>
+              <div class="scenario-text">
+                昨天 Leo 帮我改了简历，还陪我聊了一个多小时。
+              </div>
+            </div>
+            <div>
+              <p class="scenario-label">📤 输出</p>
+              <div class="scenario-text output">
+                刚刚又想到你上次帮我那件事，后来越想越觉得挺关键的。真的谢谢你。下次你有任何东西需要我帮忙看，别客气，直接甩给我。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-header">
+            <div class="scenario-num">2</div>
+            <h3>场景二：前同事帮忙内推</h3>
+          </div>
+          <div class="scenario-io">
+            <div>
+              <p class="scenario-label">📥 输入</p>
+              <div class="scenario-text">
+                Mia 上个月帮我介绍了一个工作机会，还提醒我怎么准备面试。
+              </div>
+            </div>
+            <div>
+              <p class="scenario-label">📤 输出</p>
+              <div class="scenario-text output">
+                隔了一段时间还是想跟你说一声谢谢，上次帮我推荐机会那件事我一直记着。你现在那边一切都顺利吧？
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-header">
+            <div class="scenario-num">3</div>
+            <h3>场景三：朋友提供情绪支持</h3>
+          </div>
+          <div class="scenario-io">
+            <div>
+              <p class="scenario-label">📥 输入</p>
+              <div class="scenario-text">
+                阿杰在我低谷的时候陪我聊了很久，安慰了我。
+              </div>
+            </div>
+            <div>
+              <p class="scenario-label">📤 输出</p>
+              <div class="scenario-text output">
+                刚刚突然想到你，想跟你说，你在我不太好的那段时间陪我说的话，对我来说真的很重要。谢谢你。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== API 文档 ====== -->
+      <section class="section" id="api">
+        <h2 class="section-title">📡 API 接口文档</h2>
+        <p class="section-desc">
+          FavorFlow 提供标准 RESTful API，支持 JSON 输入输出。默认运行在 <code>http://localhost:3000</code>。
+        </p>
+
+        <div class="api-table-wrap">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th>路径</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="method get">GET</span></td>
+                <td><code>/health</code></td>
+                <td>健康检查</td>
+              </tr>
+              <tr>
+                <td><span class="method get">GET</span></td>
+                <td><code>/skill/manifest</code></td>
+                <td>获取 Skill 元信息与 Schema</td>
+              </tr>
+              <tr>
+                <td><span class="method get">GET</span></td>
+                <td><code>/examples</code></td>
+                <td>获取所有演示场景及运行结果</td>
+              </tr>
+              <tr>
+                <td><span class="method post">POST</span></td>
+                <td><code>/skill/favorflow</code></td>
+                <td>完整 Skill：人情识别 → 时机判断 → 动作规划 → 话术生成</td>
+              </tr>
+              <tr>
+                <td><span class="method post">POST</span></td>
+                <td><code>/skill/analyze-favor</code></td>
+                <td>仅人情识别（子能力）</td>
+              </tr>
+              <tr>
+                <td><span class="method post">POST</span></td>
+                <td><code>/skill/plan-reciprocity</code></td>
+                <td>仅时机判断 + 动作规划（子能力）</td>
+              </tr>
+              <tr>
+                <td><span class="method post">POST</span></td>
+                <td><code>/skill/generate-message</code></td>
+                <td>仅话术生成（子能力）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 28px; font-size: 1.1rem; color: var(--green-800);">请求示例</h3>
+        <div class="code-block">
+          <pre><span class="comment">// POST /skill/favorflow</span>
+{
+  <span class="key">"person"</span>: <span class="str">"Leo"</span>,
+  <span class="key">"relationship"</span>: <span class="str">"friend"</span>,
+  <span class="key">"event"</span>: <span class="str">"昨天 Leo 帮我改了简历，还陪我聊了一个多小时。"</span>,
+  <span class="key">"last_contact_days"</span>: <span class="num">1</span>,
+  <span class="key">"tone"</span>: <span class="str">"自然、轻松、不功利"</span>
+}</pre>
+        </div>
+
+        <h3 style="margin-top: 28px; font-size: 1.1rem; color: var(--green-800);">响应示例</h3>
+        <div class="code-block">
+          <pre>{
+  <span class="key">"skill"</span>: <span class="str">"favorflow.social_reciprocity"</span>,
+  <span class="key">"analysis"</span>: {
+    <span class="key">"favor_type"</span>: <span class="str">"career_support"</span>,
+    <span class="key">"emotional_weight"</span>: <span class="str">"high"</span>,
+    <span class="key">"reciprocity_need"</span>: <span class="str">"high"</span>,
+    <span class="key">"relationship_risk"</span>: <span class="str">"low"</span>
+  },
+  <span class="key">"timing"</span>: {
+    <span class="key">"timing"</span>: <span class="str">"good_now"</span>,
+    <span class="key">"risk"</span>: <span class="str">"low"</span>
+  },
+  <span class="key">"action"</span>: {
+    <span class="key">"action_type"</span>: <span class="str">"thank_and_offer_help"</span>,
+    <span class="key">"goal"</span>: <span class="str">"把感谢转化成一次自然的关系回流动作。"</span>
+  },
+  <span class="key">"output"</span>: {
+    <span class="key">"suggested_action"</span>: <span class="str">"thank_and_offer_help"</span>,
+    <span class="key">"message"</span>: <span class="str">"刚刚又想到你上次帮我那件事，后来越想越觉得挺关键的。真的谢谢你。下次你有任何东西需要我帮忙看，别客气，直接甩给我。"</span>
+  }
+}</pre>
+        </div>
+      </section>
+
+      <!-- ====== 本地运行 ====== -->
+      <section class="section" id="run">
+        <h2 class="section-title">🚀 本地运行</h2>
+        <p class="section-desc">FavorFlow 默认使用本地中文社交模板，即使没有网络或密钥也能稳定演示。</p>
+        <div class="code-block">
+          <pre>npm install
+npm start
+<span class="comment"># 打开浏览器访问 http://localhost:3000</span>
+
+<span class="comment"># 可选：接入外部中文润色工具（OpenAI-compatible）</span>
+<span class="comment"># export FAVORFLOW_LLM_API_KEY="你的 API Key"</span>
+<span class="comment"># export FAVORFLOW_LLM_MODEL="gpt-4.1-mini"</span>
+<span class="comment"># npm start</span></pre>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <p>
+        FavorFlow — 黑客松参赛项目 &nbsp;|&nbsp;
+        <a href="https://github.com" target="_blank">GitHub</a> &nbsp;|&nbsp;
+        <a href="/" target="_blank">在线演示</a>
+      </p>
+    </footer>
+
+  </body>
+</html>

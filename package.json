@@ -1,0 +1,24 @@
+{
+  "name": "favorflow-skill",
+  "version": "0.1.0",
+  "description": "A social reciprocity Skill for AI agents that detects meaningful favors, judges timing, and generates natural relationship repair actions.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai-agent",
+    "skill",
+    "social",
+    "reciprocity",
+    "relationship"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
