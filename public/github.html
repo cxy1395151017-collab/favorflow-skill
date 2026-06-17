@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FavorFlow - GitHub 仓库 | AI Agent Skill</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --gh-dark: #0d1117;
+        --gh-canvas: #161b22;
+        --gh-border: #30363d;
+        --gh-text: #e6edf3;
+        --gh-text2: #9198a1;
+        --gh-green: #238636;
+        --gh-green-bg: rgba(46, 160, 67, 0.15);
+        --gh-blue: #58a6ff;
+        --gh-blue-bg: rgba(56, 139, 253, 0.15);
+        --gh-orange: #d29922;
+        --gh-orange-bg: rgba(210, 153, 34, 0.12);
+        --radius-sm: 6px;
+        --radius-md: 10px;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+        color: var(--gh-text);
+        background: var(--gh-dark);
+        line-height: 1.6;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1px solid var(--gh-border);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .repo-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3eaa72, #256347);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: #fff;
+      }
+      .repo-title {
+        font-size: 1.28rem;
+        font-weight: 600;
+        color: var(--gh-text);
+      }
+      .repo-subtitle {
+        color: var(--gh-text2);
+        font-size: 0.88rem;
+        margin-left: auto;
+      }
+
+      /* Main */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      /* Badges */
+      .badges {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 32px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 99px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .badge.green { background: var(--gh-green-bg); color: #7ee787; }
+      .badge.blue { background: var(--gh-blue-bg); color: var(--gh-blue); }
+      .badge.orange { background: var(--gh-orange-bg); color: var(--gh-orange); }
+      .badge.gray { background: rgba(255,255,255,0.06); color: var(--gh-text2); }
+
+      /* README content */
+      .readme-body h1 { margin-top: 36px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--gh-border); font-size: 1.85rem; font-weight: 700; line-height: 1.2; }
+      .readme-body h2 { margin-top: 32px; margin-bottom: 12px; font-size: 1.42rem; font-weight: 600; border-bottom: 1px solid var(--gh-border); padding-bottom: 8px; }
+      .readme-body h3 { margin-top: 24px; margin-bottom: 10px; font-size: 1.18rem; font-weight: 600; }
+      .readme-body p { margin-bottom: 16px; color: #c9d1d9; font-size: 0.96rem; line-height: 1.75; }
+      .readme-body ul { margin-bottom: 16px; padding-left: 26px; }
+      .readme-body li { margin-bottom: 4px; color: #c9d1d9; font-size: 0.94rem; line-height: 1.65; }
+      .readme-body strong { color: var(--gh-text); font-weight: 600; }
+      .readme-body em { color: #a5b4c8; font-style: normal; }
+      
+      blockquote {
+        margin: 20px 0;
+        padding: 12px 20px;
+        border-left: 4px solid var(--gh-blue);
+        background: rgba(56, 139, 253, 0.04);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        color: #b0c4de;
+        font-style: italic;
+        font-size: 0.95rem;
+      }
+
+      /* Code blocks */
+      pre {
+        background: var(--gh-canvas);
+        border: 1px solid var(--gh-border);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        padding: 18px 22px;
+        margin-bottom: 20px;
+        font-family: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+      code {
+        font-family: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+        font-size: 0.88em;
+      }
+      pre code { background: none; padding: 0; }
+      :not(pre) > code {
+        background: rgba(110, 118, 129, 0.22);
+        padding: 2px 7px;
+        border-radius: 4px;
+        color: #f0883e;
+        font-size: 0.88em;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+      }
+      thead th {
+        text-align: left;
+        padding: 10px 16px;
+        border: 1px solid var(--gh-border);
+        background: rgba(255,255,255,0.02);
+        color: var(--gh-text2);
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td { padding: 10px 16px; border: 1px solid var(--gh-border); color: #c9d1d9; }
+
+      /* API cards */
+      .api-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .api-card {
+        background: var(--gh-canvas);
+        border: 1px solid var(--gh-border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+      }
+      .api-method {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 4px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        margin-right: 8px;
+      }
+      .m-get { background: #1f6feb33; color: #58a6ff; }
+      .m-post { background: #23863633; color: #7ee787; }
+      .api-path { font-family: "SF Mono", monospace; font-size: 0.88rem; color: #79c0ff; }
+      .api-desc { margin-top: 10px; color: var(--gh-text2); font-size: 0.88rem; }
+
+      /* File tree */
+      .file-tree {
+        background: var(--gh-canvas);
+        border: 1px solid var(--gh-border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .tree-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 0;
+        font-size: 0.9rem;
+        color: #c9d1d9;
+        cursor: pointer;
+      }
+      .tree-line:hover { background: rgba(255,255,255,0.03); }
+      .folder { color: #d29922; font-weight: 600; }
+      .file-js { color: #7ee787; }
+      .file-html { color: #f0883e; }
+      .file-css { color: #79c0ff; }
+      .file-json { color: #f0883e; }
+      .file-md { color: #a379ff; }
+
+      /* CTA */
+      .cta-section {
+        margin-top: 40px;
+        text-align: center;
+        padding: 44px 30px;
+        border: 1px dashed var(--gh-border);
+        border-radius: var(--radius-md);
+        background: linear-gradient(180deg, rgba(35,134,54,0.05) 0%, transparent 100%);
+      }
+      .cta-section h2 { color: #7ee787 !important; border-bottom: none !important; font-size: 1.5rem !important; margin-bottom: 12px !important; }
+      .cta-btns { display: flex; justify-content: center; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 24px;
+        border-radius: var(--radius-sm);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+      .cta-btn.primary {
+        background: var(--gh-green);
+        color: #fff;
+        border: 1px solid rgba(126, 231, 135, 0.3);
+      }
+      .cta-btn.primary:hover {
+        background: #2ea043;
+        box-shadow: 0 0 18px rgba(46, 160, 67, 0.3);
+      }
+      .cta-btn.secondary {
+        background: transparent;
+        color: var(--gh-blue);
+        border: 1px solid var(--gh-blue);
+      }
+      .cta-btn.secondary:hover { background: rgba(88, 166, 255, 0.07); }
+
+      @media (max-width: 720px) {
+        .header { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .repo-subtitle { margin-left: 0; }
+        .api-grid { grid-template-columns: 1fr; }
+        .cta-btns { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ====== GitHub-Style Header ====== -->
+    <div class="header">
+      <div class="repo-icon">FF</div>
+      <span class="repo-title">favorflow-skill</span>
+      <span class="repo-subtitle">Public · AI Agent Skill</span>
+    </div>
+
+    <main>
+
+      <!-- ====== Badges ====== -->
+      <div class="badges">
+        <span class="badge green">&#10003; Node.js + Express</span>
+        <span class="badge blue">v0.1.0</span>
+        <span class="badge orange">Hackathon</span>
+        <span class="badge gray">MIT License</span>
+        <span class="badge gray">No External Dependencies Required</span>
+      </div>
+
+      <div class="readme-body">
+
+        <h1>FavorFlow：面向 AI Agent 的人情回流 Skill</h1>
+
+        <p><strong>FavorFlow</strong> 是一个可复用的 AI Agent Skill。它能识别一次有意义的人情帮助，判断合适的回应时机，并生成一条自然、不功利、可以直接发送的关系回流动作。</p>
+
+        <blockquote>
+          它不是支付工具、分账工具、CRM，也不是普通的"帮我写一句谢谢"提示词。<br/>
+          FavorFlow 关注的是一个很细但很真实的社交问题：人们常常记得别人帮过自己，却会因为不知道什么时候回应、怎么回应才不尴尬，而把这件事一直拖下去。
+        </blockquote>
+
+        <h2>&#x1F4E1; 快速开始</h2>
+<pre><code>git clone https://github.com/YOUR_USERNAME/favorflow-skill.git
+cd favorflow-skill
+npm install
+npm start
+# 打开 http://localhost:3000</code></pre>
+
+        <h2>&#x1F4C1; 项目结构</h2>
+        <div class="file-tree">
+          <div class="tree-line"><span style="color:#d29922">&#128193;</span> <span class="folder">src/</span> &mdash; 核心 Skill 引擎</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-js">engine.js</span> &mdash; 人情识别、时机判断、话术生成引擎</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-js">polisher.js</span> &mdash; 可选外部 LLM 润色器</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-js">server.js</span> &mdash; Express RESTful API 服务</div>
+          <div class="tree-line"><span style="color:#d29922">&#128193;</span> <span class="folder">public/</span> &mdash; 前端演示页面</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-html">index.html</span> &mdash; 在线交互演示</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-html">attachment.html</span> &mdash; 比赛用户附件页面</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-css">styles.css</span> &mdash; 样式文件</div>
+          <div class="tree-line"><span style="margin-left:20px;">&#128196;</span> <span class="file-js">app.js</span> &mdash; 前端逻辑</div>
+          <div class="tree-line"><span style="color:#d29922">&#128193;</span> <span class="folder">examples/</span> &mdash; 演示场景数据</div>
+          <div class="tree-line"><span style="color:#d29922">&#128193;</span> <span class="folder">test/</span> &mdash; 单元测试</div>
+          <div class="tree-line"><span style="color:#d29922">&#128193;</span> <span class="folder">output/</span> &mdash; 输出目录（gitignore）</div>
+        </div>
+
+        <h2>&#x1F9E0; 设计理念：快思考 / 慢思考</h2>
+        <ul>
+          <li><strong>快思考输入</strong>：用户只需要用自然语言随手记录一次人情事件。</li>
+          <li><strong>慢思考处理</strong>：Skill 在后台完成人情分类、情绪重量估计、时机判断和回应策略选择。</li>
+          <li><strong>快思考输出</strong>：用户拿到一条可以直接发送的具体话术，只需要轻微修改。</li>
+        </ul>
+        <p>这个 Skill 会刻意避免<em>"你欠 Leo 73 分"</em>这种量化表达，因为把关系债务数字化会让原本温暖的人际互动变得冷冰冰、很像算账。</p>
+
+        <h2>&#x1F504; 可复用的子能力</h2>
+        <table>
+          <thead><tr><th>子能力</th><th>说明</th><th>可被谁复用</th></tr></thead>
+          <tbody>
+            <tr><td><code>Favor Capture</code></td><td>识别人情类型和情绪重量</td><td>社交记忆 Agent</td></tr>
+            <tr><td><code>Timing Judge</code></td><td>判断现在回应，还是先轻柔地重新连接</td><td>日程 Agent / 助理 Agent</td></tr>
+            <tr><td><code>Reciprocity Planner</code></td><td>选择合适的关系回流动作</td><td>社群 Agent / 求职 Agent</td></tr>
+            <tr><td><code>Message Generator</code></td><td>生成可直接发送的自然中文话术</td><td>所有 Agent</td></tr>
+          </tbody>
+        </table>
+
+        <h2>&#x1F4E6; API 接口</h2>
+        <p>FavorFlow 提供标准 RESTful JSON 接口：</p>
+        
+        <div class="api-grid">
+          <div class="api-card">
+            <span class="api-method m-get">GET</span><span class="api-path">/health</span>
+            <p class="api-desc">健康检查</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-get">GET</span><span class="api-path">/skill/manifest</span>
+            <p class="api-desc">Skill 元信息与输入输出 Schema</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-get">GET</span><span class="api-path">/examples</span>
+            <p class="api-desc">获取所有演示场景及运行结果</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-post">POST</span><span class="api-path">/skill/favorflow</span>
+            <p class="api-desc">完整 Skill 流程：识别 → 判断 → 规划 → 生成</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-post">POST</span><span class="api-path">/skill/analyze-favor</span>
+            <p class="api-desc">子能力：仅人情识别</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-post">POST</span><span class="api-path">/skill/plan-reciprocity</span>
+            <p class="api-desc">子能力：仅时机判断+动作规划</p>
+          </div>
+          <div class="api-card">
+            <span class="api-method m-post">POST</span><span class="api-path">/skill/generate-message</span>
+            <p class="api-desc">子能力：仅话术生成</p>
+          </div>
+        </div>
+
+        <h3>请求示例</h3>
+<pre><code>// POST /skill/favorflow
+{
+  "person": "Leo",
+  "relationship": "friend",
+  "event": "昨天 Leo 帮我改了简历，还陪我聊了一个多小时。",
+  "last_contact_days": 1,
+  "tone": "自然、轻松、不功利"
+}</code></pre>
+
+        <h3>响应示例</h3>
+<pre><code>{
+  "skill": "favorflow.social_reciprocity",
+  "analysis": {
+    "favor_type": "career_support",
+    "favor_label": "职业支持",
+    "emotional_weight": "high",
+    "reciprocity_need": "high",
+    "relationship_risk": "low"
+  },
+  "timing": {
+    "timing": "good_now",
+    "risk": "low",
+    "reason": "这次帮助仍然足够近，现在提起会比较自然。"
+  },
+  "action": {
+    "action_type": "thank_and_offer_help",
+    "goal": "把感谢转化成一次自然的关系回流动作。",
+    "avoid": ["提到欠债", "使用分数", "让关系显得像算计"]
+  },
+  "output": {
+    "suggested_action": "thank_and_offer_help",
+    "message": "刚刚又想到你上次帮我那件事，后来越想越觉得挺关键的。\n真的谢谢你。下次你有任何东西需要我帮忙看，别客气，直接甩给我。"
+  }
+}</code></pre>
+
+        <h2>&#x1F4A1; 演示场景</h2>
+
+        <h3>场景一：朋友帮忙改简历</h3>
+        <blockquote><strong>输入</strong>: 昨天 Leo 帮我改了简历，还陪我聊了一个多小时。<br/><br/><strong>输出</strong>: 刚刚又想到你上次帮我那件事，后来越想越觉得挺关键的。真的谢谢你。下次你有任何东西需要我帮忙看，别客气，直接甩给我。</blockquote>
+
+        <h3>场景二：前同事帮忙内推</h3>
+        <blockquote><strong>输入</strong>: Mia 上个月帮我介绍了一个工作机会，还提醒我怎么准备面试。<br/><br/><strong>输出</strong>: 隔了一段时间还是想跟你说一声谢谢，上次帮我推荐机会那件事我一直记着。你现在那边一切都顺利吧？</blockquote>
+
+        <h3>场景三：朋友提供情绪支持</h3>
+        <blockquote><strong>输入</strong>: 阿杰在我低谷的时候陪我聊了很久，安慰了我。<br/><br/><strong>输出</strong>: 刚刚突然想到你，想跟你说，你在我不太好的那段时间陪我说的话，对我来说真的很重要。谢谢你。</blockquote>
+
+        <h2>&#x1F512; 安全设计</h2>
+        <ul>
+          <li><strong>无需持久化存储</strong> — 接收一次人情事件，返回一个动作，然后丢弃原始文本</li>
+          <li><strong>无需敏感权限</strong> — 不要求钱包地址、通讯录、聊天记录或第三方 API</li>
+          <li><strong>避免债务化表达</strong> — 不使用"欠"、"分值"、"账单"等词汇</li>
+          <li><strong>本地优先</strong> — 默认使用本地中文模板，比赛现场无网络也能稳定运行</li>
+          <li><strong>可选 LLM 润色</strong> — 支持配置 OpenAI-compatible 外部润色工具，失败时自动回退本地模板</li>
+        </ul>
+
+        <h2>&#x1F389; 运行测试</h2>
+<pre><code># 运行全部测试
+npm test</code></pre>
+
+        <h2>&#x1F680; 可选：接入外部中文润色</h2>
+<pre><code>export FAVORFLOW_LLM_API_KEY="your-api-key"
+export FAVORFLOW_LLM_MODEL="gpt-4.1-mini"
+export FAVORFLOW_LLM_BASE_URL="https://api.openai.com/v1"
+npm start</code></pre>
+
+        <h2>&#x1F4CA; 技术栈</h2>
+        <table>
+          <thead><tr><th>技术</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>Node.js (ESM)</td><td>运行环境</td></tr>
+            <tr><td>Express 4</td><td>RESTful API 框架</td></tr>
+            <tr><td>CORS</td><td>跨域支持</td></tr>
+            <tr><td>原生 JavaScript</td><td>推理引擎（零外部依赖）</td></tr>
+            <tr><td>HTML/CSS/JS</td><td>浏览器演示页面</td></tr>
+          </tbody>
+        </table>
+
+        <h2>&#x1F91D; 适用 Agent 场景</h2>
+        <p>FavorFlow 的四个子能力可被以下类型的 Agent 复用：</p>
+        <ul>
+          <li>&#x1F9D1;&#x200D;&#x1F4BC; <strong>个人助理 Agent</strong> — 自动识别值得感谢的人情事件并建议回复</li>
+          <li>&#x1F4BC; <strong>求职/职场 Agent</strong> — 处理内推感谢、面试后跟进等职业场景</li>
+          <li>&#x1F4E1; <strong>社群运营 Agent</strong> — 减少社群沉默流失，维护高信任协作网络</li>
+          <li>&#x270F;&#xFE0F; <strong>创作者关系 Agent</strong> — 处理反馈感谢、合作确认等创作圈社交</li>
+          <li>&#x1FA77; <strong>私人社交记忆 Agent</strong> — 作为关系推理层，长期跟踪重要人际关系</li>
+        </ul>
+
+        <!-- ====== CTA Section ====== -->
+        <section class="cta-section">
+          <h2>立即体验 FavorFlow</h2>
+          <p style="color:var(--gh-text2);font-size:0.98rem;margin-bottom:0;">克隆仓库，三步启动，即可在浏览器中体验完整功能。</p>
+          <div class="cta-btns">
+            <a href="/" class="cta-btn primary" target="_blank">&#x27A1; 在线演示</a>
+            <a href="/attachment.html" class="cta-btn secondary" target="_blank">&#x1F4CE; 用户附件页</a>
+          </div>
+        </section>
+
+      </div><!-- /.readme-body -->
+
+    </main>
+  </body>
+</html>
