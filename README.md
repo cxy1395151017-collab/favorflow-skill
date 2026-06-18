@@ -1,6 +1,6 @@
 # FavorFlow：面向 AI Agent 的人情回流 Skill
 
-![FavorFlow 项目封面](assets/favorflow-cover.png)
+![FavorFlow 项目封面](assets/favorflow-cover-skill.png)
 
 FavorFlow 是一个可复用的 AI Agent Skill。它能识别一次有意义的人情帮助，判断合适的回应时机，并生成一条自然、不功利、可以直接发送的关系回流动作。
 
